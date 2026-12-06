@@ -52,7 +52,7 @@ every 2 seconds.
 
 ### Marketplace
 
-1. Settings → Marketplace → Add from link → Add.
+1. Settings → Marketplace → Add from link → `https://github.com/schroeder-robert/ha-autoterm` → Add.
 2. Install **Autoterm** and restart Home Assistant.
 
 ### Manual
