@@ -1,0 +1,132 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Autoterm heater",
+        "description": "Select the serial adapter that is connected to the heater's control panel port.",
+        "data": {
+          "port": "Serial port",
+          "name": "Name"
+        },
+        "data_description": {
+          "port": "Prefer paths below /dev/serial/by-id, they stay stable across reboots.",
+          "name": "Name of the heater in Home Assistant."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The heater did not answer. Check the serial port, wiring and that the heater has power.",
+      "unknown": "Unexpected error, see the log for details."
+    },
+    "abort": {
+      "already_configured": "This serial port is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Autoterm options",
+        "data": {
+          "temperature_entity": "Room temperature sensor"
+        },
+        "data_description": {
+          "temperature_entity": "Optional. This temperature is sent to the heater as control panel temperature. Set the temperature source of the heater to 'Control panel' to regulate on it."
+        }
+      }
+    }
+  },
+  "entity": {
+    "climate": {
+      "heater": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "hold_temperature": "Temperature – holds temperature, power automatic",
+              "power_level": "Power – constant power level",
+              "heat_and_ventilation": "Heat + ventilation – ventilates when warm enough",
+              "thermostat": "Thermostat – switches off when warm enough"
+            }
+          },
+          "fan_mode": {
+            "name": "Power level",
+            "state": {
+              "auto": "Automatic (temperature mode)"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "temperature_source": {
+        "name": "Temperature source",
+        "state": {
+          "heater": "Heater",
+          "panel": "Control panel",
+          "external": "External sensor",
+          "manual": "Manual"
+        }
+      },
+      "timer": {
+        "name": "Run time",
+        "state": {
+          "unlimited": "Unlimited"
+        }
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "standby": "Standby",
+          "cooling_flame_sensor": "Cooling flame sensor",
+          "ventilation": "Ventilation",
+          "glow_plug_warmup": "Warming up glow plug",
+          "ignition_preparation": "Preparing ignition",
+          "ignition": "Ignition",
+          "ignition_2": "Ignition (2nd attempt)",
+          "heating_combustion_chamber": "Heating combustion chamber",
+          "heating": "Heating",
+          "fan_only": "Fan only",
+          "cooling_down": "Cooling down",
+          "temperature_monitoring": "Monitoring temperature",
+          "shutting_down": "Shutting down"
+        }
+      },
+      "status_code": {
+        "name": "Status code"
+      },
+      "intake_temperature": {
+        "name": "Intake temperature"
+      },
+      "external_temperature": {
+        "name": "External sensor temperature"
+      },
+      "heat_exchanger_temperature": {
+        "name": "Heat exchanger temperature"
+      },
+      "reported_temperature": {
+        "name": "Reported panel temperature"
+      },
+      "fan_rpm_actual": {
+        "name": "Fan speed"
+      },
+      "fan_rpm_target": {
+        "name": "Fan speed target"
+      },
+      "fuel_pump_frequency": {
+        "name": "Fuel pump frequency"
+      }
+    }
+  },
+  "exceptions": {
+    "communication_error": {
+      "message": "Communication with the heater failed: {error}"
+    },
+    "setting_rejected": {
+      "message": "The heater did not accept: {settings}"
+    },
+    "auto_not_in_fan_only": {
+      "message": "In ventilation mode a power level has to be chosen."
+    }
+  }
+}
