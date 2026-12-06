@@ -50,9 +50,9 @@ every 2 seconds.
 
 ## Installation
 
-### HACS
+### Marketplace
 
-1. HACS → ⋮ → *Custom repositories* → add this repository as *Integration*.
+1. Settings → Marketplace → Add from link → Add.
 2. Install **Autoterm** and restart Home Assistant.
 
 ### Manual
